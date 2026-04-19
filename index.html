@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Akses Video</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: #f3f3f3;
+    }
+
+    .box {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.12);
+      width: 320px;
+      text-align: center;
+    }
+
+    h2 {
+      margin-top: 0;
+    }
+
+    .password-wrapper {
+      position: relative;
+      width: 100%;
+      margin: 10px 0;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 45px 10px 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+
+    .toggle-password {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-size: 18px;
+      padding: 0;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #111827;
+      color: white;
+      font-size: 14px;
+    }
+
+    .submit-btn:hover {
+      opacity: 0.95;
+    }
+
+    .msg {
+      color: red;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Masukkan Kata Sandi</h2>
+
+    <div class="password-wrapper">
+      <input type="password" id="pw" placeholder="Kata sandi">
+      <button type="button" class="toggle-password" onclick="togglePassword()" id="toggleBtn">👁</button>
+    </div>
+
+    <button class="submit-btn" onclick="cek()">Masuk</button>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <script>
+    const passwordBenar = "@DG2015!";
+    const linkVideo = "https://drive.google.com/drive/folders/1Wds_6OUSvoKsRpzcAPB8akqtpaYwAIJY?usp=sharing";
+
+    function cek() {
+      const pw = document.getElementById("pw").value;
+      const msg = document.getElementById("msg");
+
+      if (pw === passwordBenar) {
+        window.location.href = linkVideo;
+      } else {
+        msg.textContent = "Kata sandi salah";
+      }
+    }
+
+    function togglePassword() {
+      const input = document.getElementById("pw");
+      const toggleBtn = document.getElementById("toggleBtn");
+
+      if (input.type === "password") {
+        input.type = "text";
+        toggleBtn.textContent = "🙈";
+      } else {
+        input.type = "password";
+        toggleBtn.textContent = "👁";
+      }
+    }
+  </script>
+</body>
+</html>
